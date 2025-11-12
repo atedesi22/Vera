@@ -1,7 +1,7 @@
 // src/pages/DiscoveryPage.jsx
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FaHeart, FaCommentDots, FaTimes, FaUserCircle, FaStar, FaRing } from 'react-icons/fa';
+import { FaCoffee, FaGlassCheers, FaQuestionCircle, FaHeart, FaCommentDots, FaTimes, FaUserCircle, FaStar, FaRing } from 'react-icons/fa';
 import DiscoveryCard from '../components/discovery/DiscoveryCard'; // Composant pour chaque profil
 import { IoMdInformationCircleOutline } from 'react-icons/io'; // Icône pour le tooltip d'information
 import FlashMatchModal from '../components/interaction/FlashMatchModal';

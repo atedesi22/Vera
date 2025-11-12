@@ -1,6 +1,6 @@
 // src/components/interaction/CrossMatchModal.jsx
 import React from 'react';
-import { FaMapMarkedAlt, FaCompass, FaTimes } from 'react-icons/fa';
+import { FaMapMarkedAlt, FaCompass, FaTimes, FaHeart } from 'react-icons/fa';
 
 // Simulation de l'image de la carte (doit être dans /public ou un chemin accessible)
 const MAP_IMAGE = 'https://via.placeholder.com/350x200?text=Carte+de+Proximit%C3%A9+Simul%C3%A9e'; 

@@ -8,14 +8,15 @@ import SignupPage from './pages/SignupPage';   // <-- Importez SignupPage
 import EmailVerificationPage from './pages/EmailVerificationPage'; // <-- Importez
 import SermentPage from './pages/SermentPage'; 
 import ProfileCreationPage from './pages/ProfileCreationPage';
-// import PremiumPage from './pages/PremiumPage';
+import PremiumPage from './pages/VeraGoldPage';
 import DiscoveryPage from './pages/DiscoveryPage'; // <-- Importez
 import ProfileDetailPage from './pages/ProfileDetailPage'; // <-- Importez
 import MatchesPage from './pages/MatchesPage'; // <-- Importez
 import ChatPage from './pages/ChatPage'; // <-- Importez
 import DatePlanningPage from './pages/DatePlanningPage'; // <-- À créer
 import DateStatusPage from './pages/DateStatusPage'; // <-- À créer
-
+import TermsOfServicePage from './pages/TermsOfServicePage'; // <-- Importez
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage'; // <-- Importez
 
 
 function App() {
@@ -60,12 +61,14 @@ function App() {
           />
           <Route path="/verify-email" element={<EmailVerificationPage />} /> {/* <-- Nouvelle Route */}
           {/* Autres routes */}
+          <Route path="/terms" element={<TermsOfServicePage />} /> {/* <-- Nouvelle Route */}
+          <Route path="/privacy" element={<PrivacyPolicyPage />} /> {/* <-- Nouvelle Route */}
           <Route path="/chat/:matchId" element={isLoggedIn ? <ChatPage /> : <LoginPage setIsLoggedIn={setIsLoggedIn} />} />
           <Route path="/date-program/:matchId" element={isLoggedIn ? <DatePlanningPage /> : <LoginPage setIsLoggedIn={setIsLoggedIn} />} /> {/* <-- Nouvelle Route */}
           <Route path="/date-program/:matchId" element={isLoggedIn ? <DatePlanningPage /> : <LoginPage setIsLoggedIn={setIsLoggedIn} />} /> 
           <Route path="/date-status/:matchId" element={isLoggedIn ? <DateStatusPage /> : <LoginPage setIsLoggedIn={setIsLoggedIn} />} /> {/* <-- Nouvelle Route */}
           <Route path="/onboarding/profile-creation" element={<ProfileCreationPage />} /> {/* <-- Nouvelle Route */}
-          {/* <Route path="/premium" element={<PremiumPage />} /> */}
+          <Route path="/premium" element={<PremiumPage />} />
           <Route path="/serment" element={<SermentPage />} /> {/* Route pour le serment */}
         </Routes>
       </div>
