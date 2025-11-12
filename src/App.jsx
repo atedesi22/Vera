@@ -9,6 +9,9 @@ import EmailVerificationPage from './pages/EmailVerificationPage'; // <-- Import
 import SermentPage from './pages/SermentPage'; 
 import ProfileCreationPage from './pages/ProfileCreationPage';
 // import PremiumPage from './pages/PremiumPage';
+import DiscoveryPage from './pages/DiscoveryPage'; // <-- Importez
+
+
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false); // Simule l'état de connexion
@@ -33,6 +36,11 @@ function App() {
             path="/login" 
             element={<LoginPage setIsLoggedIn={setIsLoggedIn} />} 
           />
+          <Route 
+            path="/dashboard" // Ou une autre route comme /app-home
+            element={isLoggedIn ? <DiscoveryPage /> : <LoginPage setIsLoggedIn={setIsLoggedIn} />} 
+          /> 
+          <Route path="/profile/:id" element={<ProfileDetailPage />} /> {/* Page pour voir le profil complet d'un match */}
           <Route 
             path="/signup" 
             element={<SignupPage />} // SignupPage n'a pas besoin de setIsLoggedIn directement ici

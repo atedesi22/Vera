@@ -1,6 +1,6 @@
 // src/components/profile/ProfileCreationSummary.jsx
 import React from 'react';
-import { FaArrowLeft, FaCheckCircle, FaEdit } from 'react-icons/fa';
+import { FaArrowLeft, FaCheckCircle, FaEdit, FaRing, FaCoffee,FaGlassCheers, FaQuestionCircle } from 'react-icons/fa';
 
 const ProfileCreationSummary = ({ data, onNext, onPrev }) => {
     
