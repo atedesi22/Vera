@@ -4,11 +4,13 @@ import '../index.css';
 import Header from '../components/common/Header';
 import HeroSection from '../components/home/HeroSection';
 import PhilosophySection from '../components/home/PhilosophySection';
-import FeaturesSection from '../components/home/FeaturesSection';
-import TestimonialsSection from '../components/home/TestimonialsSection';
-import PremiumCTASection from '../components/home/PremiumCTASection';
-import Footer from '../components/common/Footer';
+// import FeaturesSection from '../components/home/FeaturesSection';
+// import TestimonialsSection from '../components/home/TestimonialsSection';
+// import PremiumCTASection from '../components/home/PremiumCTASection';
+// import Footer from '../components/common/Footer';
 import MobileNavbar from '../components/common/MobileNavbar'; // Pour le mobile
+import MobileHeader from '../components/common/MobileHeader';
+
 
 const HomePage = ({ isLoggedIn, setIsLoggedIn, isDarkMode, setIsDarkMode }) => {
   return (
@@ -26,12 +28,12 @@ const HomePage = ({ isLoggedIn, setIsLoggedIn, isDarkMode, setIsDarkMode }) => {
       <main>
         <HeroSection />
         <PhilosophySection />
-        <FeaturesSection />
+        {/* <FeaturesSection />
         <TestimonialsSection />
-        <PremiumCTASection />
+        <PremiumCTASection /> */}
       </main>
 
-      <Footer />
+      {/* <Footer /> */}
 
       {/* Mobile Navbar - toujours visible en bas sur mobile */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-50">

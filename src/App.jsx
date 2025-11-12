@@ -7,6 +7,7 @@ import LoginPage from './pages/LoginPage';     // Exemple de page future
 import SignupPage from './pages/SignupPage';   // <-- Importez SignupPage
 import EmailVerificationPage from './pages/EmailVerificationPage'; // <-- Importez
 import SermentPage from './pages/SermentPage'; 
+import ProfileCreationPage from './pages/ProfileCreationPage';
 // import PremiumPage from './pages/PremiumPage';
 
 function App() {
@@ -38,7 +39,7 @@ function App() {
           />
           <Route path="/verify-email" element={<EmailVerificationPage />} /> {/* <-- Nouvelle Route */}
           {/* Autres routes */}
-
+            <Route path="/onboarding/profile-creation" element={<ProfileCreationPage />} /> {/* <-- Nouvelle Route */}
           {/* <Route path="/premium" element={<PremiumPage />} /> */}
           <Route path="/serment" element={<SermentPage />} /> {/* Route pour le serment */}
         </Routes>
