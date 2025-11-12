@@ -17,6 +17,9 @@ const ChatPage = () => {
     const [timeLeft, setTimeLeft] = useState(48 * 3600); // 48 heures en secondes
     const matchName = "Lucas"; // Simulé
 
+    // Simuler le niveau de conversation basé sur le nombre de messages (pour la démo)
+    const conversationLevel = messages.length;
+
     // Logique du compte à rebours
     useEffect(() => {
         const timer = setInterval(() => {
@@ -85,6 +88,15 @@ const ChatPage = () => {
                 {/* Espace pour le scroll en bas */}
                 <div className="h-10"></div> 
             </div>
+
+            {/* Déclencheur du Programme de Date (positionné au-dessus de la zone de saisie) */}
+            {!isExpired && (
+                <DateProgramTrigger 
+                    matchId={matchId} 
+                    matchName={matchName} 
+                    conversationLevel={conversationLevel} // Passage du niveau simulé
+                />
+            )}
 
             {/* Zone de Saisie */}
             <div className="sticky bottom-0 bg-white dark:bg-gray-800 p-4 border-t border-vera-border-light dark:border-gray-700">
