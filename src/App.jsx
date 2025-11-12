@@ -5,7 +5,9 @@ import HomePage from './pages/HomePage';
 // import PremiumPage from './pages/PremiumPage'; // Exemple de page future
 import LoginPage from './pages/LoginPage';     // Exemple de page future
 import SignupPage from './pages/SignupPage';   // <-- Importez SignupPage
-import SermentPage from './pages/SermentPage'; // <-- Importez la page du serment
+import EmailVerificationPage from './pages/EmailVerificationPage'; // <-- Importez
+import SermentPage from './pages/SermentPage'; 
+// import PremiumPage from './pages/PremiumPage';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false); // Simule l'état de connexion
@@ -34,8 +36,10 @@ function App() {
             path="/signup" 
             element={<SignupPage />} // SignupPage n'a pas besoin de setIsLoggedIn directement ici
           />
+          <Route path="/verify-email" element={<EmailVerificationPage />} /> {/* <-- Nouvelle Route */}
           {/* Autres routes */}
-          <Route path="/premium" element={<PremiumPage />} />
+
+          {/* <Route path="/premium" element={<PremiumPage />} /> */}
           <Route path="/serment" element={<SermentPage />} /> {/* Route pour le serment */}
         </Routes>
       </div>
