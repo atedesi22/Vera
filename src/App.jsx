@@ -2,8 +2,10 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import HomePage from './pages/HomePage';
-import PremiumPage from './pages/PremiumPage'; // Exemple de page future
+// import PremiumPage from './pages/PremiumPage'; // Exemple de page future
 import LoginPage from './pages/LoginPage';     // Exemple de page future
+import SignupPage from './pages/SignupPage';   // <-- Importez SignupPage
+import SermentPage from './pages/SermentPage'; // <-- Importez la page du serment
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false); // Simule l'état de connexion
@@ -24,9 +26,17 @@ function App() {
               />
             } 
           />
+          <Route 
+            path="/login" 
+            element={<LoginPage setIsLoggedIn={setIsLoggedIn} />} 
+          />
+          <Route 
+            path="/signup" 
+            element={<SignupPage />} // SignupPage n'a pas besoin de setIsLoggedIn directement ici
+          />
           {/* Autres routes */}
           <Route path="/premium" element={<PremiumPage />} />
-          <Route path="/login" element={<LoginPage />} />
+          <Route path="/serment" element={<SermentPage />} /> {/* Route pour le serment */}
         </Routes>
       </div>
     </Router>
