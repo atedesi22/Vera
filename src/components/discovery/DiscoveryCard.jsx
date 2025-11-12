@@ -1,5 +1,6 @@
 // src/components/discovery/DiscoveryCard.jsx
 import React from 'react';
+import { Link } from "react-router-dom";
 import { FaHeart, FaCommentDots, FaBook, FaFilm, FaMusic, FaMapMarkedAlt, FaQuestionCircle, FaStar, FaUserCircle } from 'react-icons/fa';
 
 const DiscoveryCard = ({ profile, onLikeWithComment, getIconForIntent }) => {

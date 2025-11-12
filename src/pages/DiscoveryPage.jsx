@@ -1,9 +1,12 @@
 // src/pages/DiscoveryPage.jsx
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FaHeart, FaCommentDots, FaTimes, FaUserCircle, FaStar } from 'react-icons/fa';
+import { FaHeart, FaCommentDots, FaTimes, FaUserCircle, FaStar, FaRing } from 'react-icons/fa';
 import DiscoveryCard from '../components/discovery/DiscoveryCard'; // Composant pour chaque profil
 import { IoMdInformationCircleOutline } from 'react-icons/io'; // Icône pour le tooltip d'information
+import FlashMatchModal from '../components/interaction/FlashMatchModal';
+import CrossMatchModal from '../components/interaction/CrossMatchModal';
+
 
 // Données de profils simulées pour la démonstration
 const mockProfiles = [
@@ -55,6 +58,8 @@ const mockProfiles = [
 ];
 
 const DiscoveryPage = () => {
+    const [showFlashModal, setShowFlashModal] = useState(false);
+    const [showCrossModal, setShowCrossModal] = useState('');
     const [currentProfileIndex, setCurrentProfileIndex] = useState(0);
     const [showCommentModal, setShowCommentModal] = useState(false);
     const [commentText, setCommentText] = useState('');
@@ -106,6 +111,7 @@ const DiscoveryPage = () => {
     };
 
     return (
+        
         <div className="min-h-screen flex flex-col items-center bg-vera-bg-light dark:bg-gray-900 text-vera-text-dark dark:text-gray-100 transition-colors duration-300 p-4 pb-20 md:pb-4">
             <div className="w-full max-w-md md:max-w-lg bg-white dark:bg-gray-800 p-4 md:p-6 rounded-xl shadow-2xl mt-4 mb-4">
                 <div className="text-center mb-6 flex items-center justify-center">
@@ -190,6 +196,25 @@ const DiscoveryPage = () => {
                     </div>
                 </div>
             )}
+
+            {/* Affichage des modals pour la démo */}
+<FlashMatchModal 
+    isVisible={showFlashModal} 
+    onClose={() => setShowFlashModal(false)} 
+    onLike={(profile) => { console.log(`Flash Match liked: ${profile.name}`); }} 
+/>
+
+<CrossMatchModal 
+    isVisible={showCrossModal} 
+    onClose={() => setShowCrossModal(false)} 
+    onLike={(profile) => { console.log(`Cross Match liked: ${profile.name}`); }} 
+/>
+
+{/* Pour tester: Ajoutez des boutons pour ouvrir les modals dans la DiscoveryPage */}
+<div className="flex justify-center space-x-4 mt-4 w-full max-w-md">
+    <button onClick={() => setShowFlashModal(true)} className="px-4 py-2 bg-vera-secondary text-white rounded-lg">Test Flash</button>
+    <button onClick={() => setShowCrossModal(true)} className="px-4 py-2 bg-vera-primary text-white rounded-lg">Test Croisé</button>
+</div>
         </div>
     );
 };

@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { FaArrowLeft, FaPaperPlane, FaClock, FaTimesCircle, FaCheckCircle } from 'react-icons/fa';
+import DateProgramTrigger from '../components/interaction/DateProgramTrigger'; // <-- Importez
 
 const mockChatHistory = [
     { sender: 'other', message: 'Ton point de débat sur l\'art est passionnant ! Je suis en désaccord, on en parle ?', time: '10:00' },

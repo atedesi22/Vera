@@ -10,6 +10,9 @@ import SermentPage from './pages/SermentPage';
 import ProfileCreationPage from './pages/ProfileCreationPage';
 // import PremiumPage from './pages/PremiumPage';
 import DiscoveryPage from './pages/DiscoveryPage'; // <-- Importez
+import ProfileDetailPage from './pages/ProfileDetailPage'; // <-- Importez
+import MatchesPage from './pages/MatchesPage'; // <-- Importez
+import ChatPage from './pages/ChatPage'; // <-- Importez
 
 
 
@@ -17,6 +20,7 @@ function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false); // Simule l'état de connexion
   const [isDarkMode, setIsDarkMode] = useState(false); // Simule le mode sombre
 
+  
   return (
     <Router>
       <div className={`${isDarkMode ? 'dark' : ''} min-h-screen font-lato`}>
@@ -41,6 +45,13 @@ function App() {
             element={isLoggedIn ? <DiscoveryPage /> : <LoginPage setIsLoggedIn={setIsLoggedIn} />} 
           /> 
           <Route path="/profile/:id" element={<ProfileDetailPage />} /> {/* Page pour voir le profil complet d'un match */}
+          
+            <Route path="/dashboard" element={isLoggedIn ? <DiscoveryPage /> : <LoginPage setIsLoggedIn={setIsLoggedIn} />} />
+          <Route path="/profile/:id" element={<ProfileDetailPage />} />
+          <Route path="/matches" element={isLoggedIn ? <MatchesPage /> : <LoginPage setIsLoggedIn={setIsLoggedIn} />} /> {/* <-- Nouvelle Route */}
+          <Route path="/chat/:matchId" element={isLoggedIn ? <ChatPage /> : <LoginPage setIsLoggedIn={setIsLoggedIn} />} /> {/* <-- Nouvelle Route */}
+          {/* Les modals sont inclus dans d'autres pages (ex: DiscoveryPage) */}
+
           <Route 
             path="/signup" 
             element={<SignupPage />} // SignupPage n'a pas besoin de setIsLoggedIn directement ici
